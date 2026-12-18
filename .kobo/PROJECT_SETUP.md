@@ -1,6 +1,6 @@
 # Kobo — Project Setup
 
-This document describes what Kobo is, the decisions made so far, and how a Kobo gets set up. It is written for both humans and AI agents, and lives in `.kobo/`. An AI agent setting up a Kobo should read this file first, then `docs/DESIGNER_WORKFLOW.md`.
+This document describes what Kobo is, the decisions made so far, and how a Kobo gets set up. It is written for both humans and AI agents, and lives in `.kobo/`. An AI agent setting up a Kobo should read this file first, then `.kobo/DESIGNER_WORKFLOW.md`.
 
 > **Name.** *Kōbō* (工房) is Japanese for a workshop or studio where craftspeople make things. We write it **Kobo**. The platform is "Kobo". The shared starting point is `kobo-template`, and each product's copy is `<product>-kobo` (for example `billing-kobo`).
 
@@ -16,7 +16,7 @@ Kobo is the **primary place where designers work**. It **replaces Figma**. It is
 
 A **human designer** directs and an **AI designer agent** does the production work. The designer **does not need to understand the code**. Kobo's workflows carry it out.
 
-How designers work in Kobo is described in **`docs/DESIGNER_WORKFLOW.md`**.
+How designers work in Kobo is described in **`DESIGNER_WORKFLOW.md`**. The generic version lives in `.kobo/`, and setup copies it to `docs/` as the product's own.
 
 ## 2. Goals and non-goals
 
@@ -52,7 +52,7 @@ How designers work in Kobo is described in **`docs/DESIGNER_WORKFLOW.md`**.
 | 13 | App shells | The main project may have **several app shells**. Each becomes a starting **layout**. Designers can create new layouts. |
 | 14 | Current-product pages | A starter set of the main product's **existing pages** is **rebuilt** in Kobo (not copied), checked against screenshots, and published to the Library labeled **Current product**. They are the starting points for new designs. |
 | 15 | Shared starting point | Every Kobo starts from **`kobo-template`** (structure, workflows, rules, templates), plus product-specific parts from the analysis. Kobos are **copies**: they **do not update automatically** when the template changes. The template's parts are kept separate from product work (in `src/kobo/`), and each Kobo records the template version it came from, so updates can be applied later if wanted. |
-| 16 | Repository shape | Like a software project: `package.json` at the root and machinery in `src/`. Designer-facing folders at the top: `goals/`, `library/`, `knowledge/`. Kobo's own documentation in `.kobo/`, which can be deleted or ignored. Each goal has a `research/` folder for everything collected. See section 5. |
+| 16 | Repository shape | Like a software project: `package.json` at the root and machinery in `src/`. Designer-facing folders at the top: `goals/`, `library/`, `knowledge/`. Generic Kobo documents in `.kobo/`, kept in sync with the template; everything outside `.kobo/` is owned by the project. Each goal has a `research/` folder for everything collected. See section 5. |
 
 ## 4. How a Kobo gets set up
 
@@ -62,7 +62,7 @@ How designers work in Kobo is described in **`docs/DESIGNER_WORKFLOW.md`**.
  Phase 1: Technical analysis                     Phase 2: Set up
    input:  INITIAL_ANALYSIS_INSTRUCTIONS.md ──►    input:  kobo-template (if available)
    output: INITIAL_ANALYSIS_FINDINGS.md                    PROJECT_SETUP.md
-           initial-analysis-bundle.zip                     docs/DESIGNER_WORKFLOW.md
+           initial-analysis-bundle.zip                     DESIGNER_WORKFLOW.md
                                                            INITIAL_ANALYSIS_FINDINGS.md
  Phase 1b: Project context (separate run)                  initial-analysis-bundle.zip
    input:  INITIAL_PROJECT_INSTRUCTIONS.md  ──►            project-context.zip (optional)
@@ -88,7 +88,7 @@ A separate run follows **`INITIAL_PROJECT_INSTRUCTIONS.md`** and produces `proje
 
 An AI agent in the new Kobo does the following, in order:
 
-1. **Start from the template.** If `kobo-template` exists, start from a copy of it and record its version in `src/kobo/VERSION`. Its shared parts (templates and scripts in `src/kobo/`, and the `.kobo/` docs) are not edited for this product. If there is no template yet, create the structure in section 5 from this document and `docs/DESIGNER_WORKFLOW.md`.
+1. **Start from the template.** If `kobo-template` exists, start from a copy of it and record its version in `src/kobo/VERSION`. Its shared parts (templates and scripts in `src/kobo/`, and the `.kobo/` docs) are not edited for this product. If there is no template yet, create the structure in section 5 from this document and `.kobo/DESIGNER_WORKFLOW.md`. Then **copy `.kobo/DESIGNER_WORKFLOW.md` to `docs/DESIGNER_WORKFLOW.md`**. The `docs/` copy belongs to the product and can be adapted to it.
 2. **Read** this file, `docs/DESIGNER_WORKFLOW.md` and `INITIAL_ANALYSIS_FINDINGS.md` in full. Put the setup output in `docs/setup/`: `INITIAL_ANALYSIS_FINDINGS.md` and the extracted bundle in `docs/setup/analysis/` (read-only reference). If `project-context.zip` is available, put `CONTEXT_NOTES.md` in `docs/setup/project-context/` and the four knowledge documents in `knowledge/`.
 3. **Stop on blocking questions.** If the findings list unresolved blocking questions, ask the human before continuing.
 4. **Where Kobo lives.**
@@ -144,8 +144,8 @@ The top level reads like design work. A designer only needs `goals/`, `library/`
 │   ├── pages/               Shared pages, including current-product pages
 │   └── mock-data/           Reusable types and sample data, by entity
 ├── knowledge/               GLOSSARY, PRODUCT, PEOPLE, PERSONAS (from Phase 1b, kept up to date)
-├── docs/                    Day-to-day docs and the output of the setup documents
-│   ├── DESIGNER_WORKFLOW.md
+├── docs/                    Owned by the project: day-to-day docs and setup output
+│   ├── DESIGNER_WORKFLOW.md Copied from .kobo/ during setup, adapted to the product
 │   └── setup/
 │       ├── analysis/        INITIAL_ANALYSIS_FINDINGS.md + bundle (read-only reference)
 │       └── project-context/ CONTEXT_NOTES.md
@@ -158,14 +158,15 @@ The top level reads like design work. A designer only needs `goals/`, `library/`
 │       ├── VERSION          Template version this Kobo came from
 │       ├── templates/       Goal, prototype, page, component, layout templates
 │       └── scripts/         e.g. hand-off image export
-└── .kobo/                   Kobo setup documents (can be deleted or ignored)
+└── .kobo/                   Generic Kobo documents, synced with the template, not edited per product
     ├── README.md            What Kobo is and why
     ├── PROJECT_SETUP.md     This file
+    ├── DESIGNER_WORKFLOW.md Generic designer workflow (copied to docs/ during setup)
     ├── INITIAL_ANALYSIS_INSTRUCTIONS.md
     └── INITIAL_PROJECT_INSTRUCTIONS.md
 ```
 
-**`.kobo/` vs `docs/`.** `.kobo/` holds the **Kobo setup documents**: what Kobo is and how to create one. Nothing day to day may depend on it, so it can be deleted or ignored in a product's Kobo. The **output** of those setup documents is stored in `docs/setup/`. The knowledge documents from the project-context run go in `knowledge/`, because designers use and update them every day. Anything designers or the AI use while working lives in `docs/`, `knowledge/`, `README.md`, `AGENTS.md` or `src/`.
+**`.kobo/` vs everything else.** `.kobo/` holds the **generic Kobo documents**: what Kobo is, how to set one up, the analysis instructions and the generic designer workflow. They are the same in every Kobo, are **not edited per product**, and can be **synced** from the template when it changes. **Everything outside `.kobo/` is owned by the project.** Setup copies what the project needs from `.kobo/` (such as `DESIGNER_WORKFLOW.md`) into `docs/`, where it can be adapted. The output of the setup documents is stored in `docs/setup/`, and the knowledge documents from the project-context run go in `knowledge/`. Nothing day to day reads from `.kobo/` directly.
 
 ### Every item is a folder with a README
 

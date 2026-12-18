@@ -1,3 +1,5 @@
+<p align="center"><img src="kobo-logo.svg" alt="Kobo 工房 logo" width="420"></p>
+
 # Kobo 工房 Design Workshop
 
 ## In short
@@ -62,7 +64,7 @@ Everything is built on the ui-kit. Ideally it is shared with the product, so Kob
 - **Publish.** New layouts, components and pages start local to a goal. When the goal is finished, the designer chooses which to publish to the Library. The AI flags likely duplicates.
 - **Hand-off.** Developers receive one package per goal, from the chosen prototype: images of every page and state next to today’s page, a clickable prototype build, documentation, and possibly shared code later.
 
-The full workflow is in [`docs/DESIGNER_WORKFLOW.md`](../docs/DESIGNER_WORKFLOW.md).
+The full workflow is in [`DESIGNER_WORKFLOW.md`](DESIGNER_WORKFLOW.md).
 
 ## Where work is stored
 
@@ -73,9 +75,9 @@ A Kobo is shaped like a software project, but its top level reads like design wo
 | `goals/` | One folder per goal: brief, `research/` (everything collected), reviews, local layouts and components, prototypes with their pages, and hand-off. Finished goals stay. |
 | `library/` | Everything shared: layouts, components, pages (including current-product pages) and `mock-data/` (reusable types and sample data). |
 | `knowledge/` | Glossary, product overview, people and preliminary personas. |
-| `docs/` | The designer workflow guide, and the output of the setup documents in docs/setup/ (analysis findings and project-context notes). |
+| `docs/` | Owned by the project: the designer workflow guide (copied from `.kobo/` during setup), and the output of the setup documents in `docs/setup/`. |
 | `src/` | The machinery: foundations, ui-kit, viewer, templates and scripts. A `package.json` sits at the root. |
-| `.kobo/` | The Kobo setup documents: what Kobo is, how to set one up, and the analysis instructions. Can be deleted or ignored. |
+| `.kobo/` | Generic Kobo documents: what Kobo is, how to set one up, the analysis instructions and the designer workflow. Kept in sync with the template and not edited per product; everything outside `.kobo/` is owned by the project. |
 
 Every goal, prototype, layout, component and page is a folder with a short README. A prototype copies a Library page only when it changes it, so hand-off shows exactly what’s new. Edge-case data is made per prototype.
 
@@ -105,7 +107,7 @@ The setup documents are drafted; the designer workflow still needs designer inpu
 | Document | Purpose |
 | --- | --- |
 | [`.kobo/PROJECT_SETUP.md`](PROJECT_SETUP.md) | What Kobo is, decisions so far, and how a Kobo is set up |
-| [`docs/DESIGNER_WORKFLOW.md`](../docs/DESIGNER_WORKFLOW.md) | How designers work in Kobo, with open questions for designers |
+| [`.kobo/DESIGNER_WORKFLOW.md`](DESIGNER_WORKFLOW.md) | How designers work in Kobo, with open questions for designers |
 | [`.kobo/INITIAL_ANALYSIS_INSTRUCTIONS.md`](INITIAL_ANALYSIS_INSTRUCTIONS.md) | Technical analysis of the main product |
 | [`.kobo/INITIAL_PROJECT_INSTRUCTIONS.md`](INITIAL_PROJECT_INSTRUCTIONS.md) | Glossary, product overview, people and preliminary personas |
 
