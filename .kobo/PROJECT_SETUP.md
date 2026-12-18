@@ -16,6 +16,8 @@ Kobo is the **primary place where designers work**. It **replaces Figma**. It is
 
 A **human designer** directs and an **AI designer agent** does the production work. The designer **does not need to understand the code**. Kobo's workflows carry it out.
 
+The fuller story, including why we're building Kobo, is in **`BACKGROUND.md`**. This document focuses on decisions and setup.
+
 How designers work in Kobo is described in **`DESIGNER_WORKFLOW.md`**. The generic version lives in `.kobo/`, and setup copies it to `docs/` as the product's own.
 
 ## 2. Goals and non-goals
