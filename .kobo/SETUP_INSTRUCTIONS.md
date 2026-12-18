@@ -39,7 +39,7 @@ Do the following, in order:
     If the source project uses Storybook, also set up Storybook with matching config. If the findings say the target is **not** web technology, follow the human's answer to that blocking question instead.
 13. **Workflows.** Make the workflows in `docs/DESIGNER_WORKFLOW.md` available to the AI designer: as instructions in `AGENTS.md` and as templates and scripts in `src/kobo/` (goal, prototype, page, component and layout templates; an image-export script for hand-off). Nothing day to day may depend on `.kobo/`.
 14. **Verify.** Kobo installs and builds cleanly and passes the source project's lint and format rules. The Library renders every ui-kit component, layout and current-product page in every theme with the correct fonts and icons. Create a small **example goal** with two prototypes using the workflows, to prove they work end to end.
-15. **Document.** Write `README.md` (for the designer: install, run, view, and the workflows in plain language) and `AGENTS.md` (rules and workflows for the AI designer, see section 4). Report the differences found in step 11 to the person.
+15. **Document.** Write `README.md` (for the designer: install, run, view, and the workflows in plain language), replacing the template's, and `AGENTS.md` (rules and workflows for the AI designer, see section 4). Report the differences found in step 11 to the person.
 16. **Clean up.** Delete `_setup-handoff/` and `kobo-project-analysis.zip`. Anything in the bundle that no step used is dropped; `MANIFEST.md` still records where every file came from. Check that nothing in the Kobo refers to `_setup-handoff/`.
 
 ## 2. Later (deferred)

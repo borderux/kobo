@@ -27,7 +27,7 @@ Don't commit `KOBO_PROJECT_ANALYSIS.md` or `_setup-handoff/` to the source proje
 2. **Add the analysis.** Copy `kobo-project-analysis.zip` into the Kobo's root folder.
 3. **Start the setup.** Open the Kobo with an AI agent and say:
 
-   > Follow the instructions in `.kobo/SETUP_INSTRUCTIONS.md`.
+   > I need to set up this Kobo with the analysis zip, `kobo-project-analysis.zip`. Follow the instructions in `.kobo/SETUP_INSTRUCTIONS.md`.
 
    It gives you a short plan and any questions before it starts building.
 4. **Check the result.** Run Kobo with the one command the agent gives you, look through the Library in every theme, and compare the main page with the real product.
