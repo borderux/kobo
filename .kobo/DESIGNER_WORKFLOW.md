@@ -1,6 +1,6 @@
 # Kobo — Designer Workflow
 
-> **Status: draft for review with designers.** This describes a proposed way of working in Kobo. Sections marked **Proposed** are suggestions to confirm or change. Open questions are collected in section 11, with space for answers.
+> **Status: draft for review with designers.** This describes a proposed way of working in Kobo. Sections marked **Proposed** are suggestions to confirm or change. Open questions are collected in section 10, with space for answers.
 
 Kobo is where designers work. It replaces Figma. You work with an **AI designer**: you describe what you want, in design terms, and it builds it. You never need to read or write code.
 
@@ -21,16 +21,16 @@ Everything in Kobo is built on the product's **ui-kit**. Each level is made from
      │
    Layouts      page frames (app shell + content areas)
      │
-   ui-kit       building blocks shared with the main product
+   ui-kit       building blocks shared with the source project
      │
  Foundations    colors, type, spacing, icons, themes
 ```
 
 | Level | What it is | Built from | Who changes it |
 |-------|-----------|------------|----------------|
-| **Foundations** | Colors, typography, spacing, icons, themes | — | Matches the main product. |
-| **ui-kit** | Basic building blocks: buttons, inputs, checkboxes, menus, dialogs, etc. | Foundations | **Shared with the main product.** Ideally Kobo uses the product's own ui-kit. Designers can **contribute** to it (section 4.13). |
-| **Layouts** | Page frames: the app shell (header, navigation, sidebar) and the areas where content goes. Kobo starts with one layout for each app shell in the main product. | ui-kit | Designers |
+| **Foundations** | Colors, typography, spacing, icons, themes | — | Matches the source project. |
+| **ui-kit** | Basic building blocks: buttons, inputs, checkboxes, menus, dialogs, etc. | Foundations | **Shared with the source project.** Ideally Kobo uses the product's own ui-kit. Designers can **contribute** to it (section 4.13). |
+| **Layouts** | Page frames: the app shell (header, navigation, sidebar) and the areas where content goes. Kobo starts with one layout for each app shell in the source project. | ui-kit | Designers |
 | **Components** | Reusable pieces of UI, for example a user card, a filter bar or an order summary | ui-kit | Designers |
 | **Pages** | Full screens, placed in a layout | Components and ui-kit pieces | Designers |
 | **States** | Named versions of a page | — | Designers |
@@ -61,7 +61,7 @@ A **prototype** contains **pages** with their **states**, and a **flow**: how th
 The **Library** holds everything shared: layouts, components and pages that any goal can use. The ui-kit and foundations are always shared too.
 
 ### Current-product pages
-When a Kobo is set up, a starter set of the main product's **existing pages** is rebuilt in Kobo and published to the Library, labeled **Current product**. They are not copied from the product's code. They're rebuilt from the ui-kit, layouts and components with mock data, and checked against screenshots of the real product. They give you:
+When a Kobo is set up, the source project's main page is rebuilt in Kobo and published to the Library, labeled **Current product**. More of its **existing pages** can be brought over later. They are not copied from the product's code. They're rebuilt from the ui-kit, layouts and components with mock data, and checked against screenshots of the real product. They give you:
 - **starting points:** duplicate a current-product page into a prototype and change it, instead of starting from a blank screen;
 - **clear hand-off:** developers see today's page next to the proposed change;
 - **a record of drift:** each page notes when it was captured, so you know when it may no longer match the product.
@@ -135,7 +135,7 @@ The AI:
 
 ### 4.13 Contribute to the ui-kit
 *"We need a new segmented control in the ui-kit."* · *"The ui-kit's date picker needs a range mode."*
-**Proposed:** because the ui-kit is shared with the main product, a change to it is a **contribution to the product**, not just to Kobo. The AI builds the change as a **ui-kit proposal** in this goal, so you can use it right away. When the goal is finished, the proposal is handed to the product team, who review it and add it to the product's ui-kit. Kobo then picks up the updated ui-kit.
+**Proposed:** because the ui-kit is shared with the source project, a change to it is a **contribution to the product**, not just to Kobo. The AI builds the change as a **ui-kit proposal** in this goal, so you can use it right away. When the goal is finished, the proposal is handed to the product team, who review it and add it to the product's ui-kit. Kobo then picks up the updated ui-kit.
 
 ## 5. Naming and referring to things (Proposed)
 
@@ -156,23 +156,7 @@ Use the terms in the product glossary (`knowledge/GLOSSARY.md`) for anything use
 
 ## 6. Where things are stored
 
-You don't need to know this to work, but it helps when browsing the repository:
-
-```
-goals/          Your work: one folder per goal
-  <goal>/
-    research/     Everything you collect for the goal
-    reviews/      One file per review round
-    layouts/      New layouts for this goal
-    components/   New components for this goal
-    prototypes/   One folder per idea, each with its pages and flow
-    handoff/      What developers receive
-library/        Everything shared: layouts, components, pages, mock-data
-knowledge/      Glossary, product overview, people, personas
-docs/           This guide, and the output of Kobo's setup
-```
-
-Every goal, prototype, layout, component and page has its own folder with a short README describing it. Finished goals stay in `goals/`.
+You don't need to know this to work. The folder layout is in `.kobo/SETUP_INSTRUCTIONS.md` section 3.
 
 ## 7. Lifecycle (Proposed)
 
@@ -189,18 +173,11 @@ Run Kobo with one command (see `README.md`). A browser opens with:
 - **Goals**: each with its brief and prototypes, each prototype clickable, with a **state switcher** for each page;
 - a **theme switcher**.
 
-## 9. Behind the scenes (for reference)
-
-You don't need this, but it helps to know:
-- Everything is code that matches the main product, so designs look real.
-- Work on a goal is kept separate until you **finish** it. Finishing merges it into the main version of Kobo. The AI handles this.
-- The ui-kit is shared with the main product. Contributions go to the product team, and Kobo picks up the updated ui-kit.
-
-## 10. Example
+## 9. Example
 
 Goal `DES-142-bulk-edit-orders` has two prototypes, `side-panel` and `full-page-table`. Both start from the current-product page *Orders – List* and share a new local component, *Bulk Action Bar*. After review, the team chooses `side-panel`. When the goal is finished, *Bulk Action Bar* is published to the Library, and developers receive images of every page and state of `side-panel` next to today's *Orders – List*, a clickable build, and page documentation.
 
-## 11. Open questions for designers
+## 10. Open questions for designers
 
 | # | Question | Answer |
 |---|----------|--------|
